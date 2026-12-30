@@ -22,6 +22,10 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - Standardised the README structure and the repository doc set
 - Documented the RateLimiter constructor and WaitAsync
 
+### Fixed
+
+- A failed achievement progress request no longer shows, or gets cached, as nothing unlocked
+
 ### Infrastructure
 
 - Standard CI, security scan, and monthly Dependabot workflows (#15)

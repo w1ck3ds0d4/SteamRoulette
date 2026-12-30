@@ -29,11 +29,10 @@ public sealed class AchievementsClient
         var playerUrl =
             $"https://api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1/?appid={appId}&key={Uri.EscapeDataString(apiKey)}&steamid={Uri.EscapeDataString(steamId64)}";
         var playerJson = await GetStringOrNull(playerUrl, ct);
-        var progress = playerJson is null
-            ? new Dictionary<string, (bool, long)>()
-            : ParsePlayer(playerJson);
+        // No answer is not the same as nothing unlocked: returning null keeps it out of the cache.
+        if (playerJson is null) return null;
 
-        return Merge(appId, schema, progress);
+        return Merge(appId, schema, ParsePlayer(playerJson));
     }
 
     private async Task<string?> GetStringOrNull(string url, CancellationToken ct)
